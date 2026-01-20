@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Voice Text - Real-time Speech to Text</title>
+    <!-- Google Fonts for modern typography -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <h1>Voice Text</h1>
+            <p>Convert your speech into text in real-time.</p>
+        </header>
+
+        <main class="card">
+            <div class="status-bar">
+                <span id="statusIndicator" class="status stopped">Not Listening</span>
+                <select id="languageSelect" class="language-select">
+                    <option value="en-US" selected>English (US)</option>
+                    <option value="si-LK">Sinhala (Sri Lanka)</option>
+                </select>
+            </div>
+
+            <div class="text-area-container">
+                <div id="resultText" class="result-box" contenteditable="true"
+                    placeholder="Your text will appear here..."></div>
+                <div id="interimText" class="interim-box"></div>
+            </div>
+
+            <div class="controls">
+                <button id="btnStart" class="btn primary">
+                    <span class="icon">Microphone</span> Start Listening
+                </button>
+                <button id="btnStop" class="btn secondary" disabled>
+                    <span class="icon">Stop</span> Stop
+                </button>
+                <button id="btnClear" class="btn danger">
+                    <span class="icon">Delete</span> Clear
+                </button>
+            </div>
+
+            <div class="actions">
+                <button id="btnCopy" class="btn secondary">
+                    <span class="icon">Copy</span> Copy Text
+                </button>
+                <button id="btnExport" class="btn secondary">
+                    <span class="icon">Download</span> Export PDF
+                </button>
+            </div>
+
+            <div id="errorMessage" class="error-message hidden"></div>
+        </main>
+
+        <footer>
+            <p>Powered by Web Speech API</p>
+        </footer>
+    </div>
+
+    <!-- html2pdf Library for better Unicode/Sinhala support -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+    <script src="script.js"></script>
+</body>
+
+</html>
